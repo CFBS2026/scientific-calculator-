@@ -1,639 +1,781 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MRP - Admin License Generator</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHINDWIN FUTURE BRIGHT SCHOOL - Raffle Ticket Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f294a;
+      --navy-dark: #091a30;
+      --gold: #d4a63a;
+      --gold-light: #f3d685;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #9ca3af;
+      --sheet-w: 210mm;
+      --sheet-h: 297mm;
+      --ticket-h: 95mm;
+    }
 
-  :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --card-border: #334155;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --primary: #3b82f6;
-    --success: #10b981;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-    --input-bg: #0f172a;
-  }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
 
-  * {
-    box-sizing: border-box;
-    font-family: 'Noto Sans Myanmar', 'Pyidaungsu', sans-serif;
-  }
+    body {
+      margin: 0;
+      background: #e5e7eb;
+      color: var(--ink);
+      font-family: "Poppins", "Noto Sans Myanmar", sans-serif;
+    }
 
-  body {
-    margin: 0;
-    padding: 0;
-    background-color: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
+    /* Controls Bar */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 12px 16px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-  /* Compact App Header UI */
-  .app-header {
-    background: linear-gradient(135deg, #1e3a8a, #0f172a);
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--card-border);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
 
-  .header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
-  }
-  .header-top > div:first-child {
-    flex: 1;
-    min-width: 0;
-  }
-  #topActionBtn {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 4px 8px;
-    font-size: 10.5px;
-  }
+    .controls label {
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: #e5e7eb;
+    }
 
-  .app-header h1 {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 700;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    line-height: 1.2;
-  }
+    .controls input,
+    .controls select {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid #374151;
+      padding: 0 8px;
+      font-size: 13px;
+      background: #fff;
+      color: #111;
+    }
 
-  .license-pill {
-    font-size: 9px;
-    padding: 1px 6px;
-    border-radius: 99px;
-    font-weight: 700;
-    white-space: nowrap;
-    background: rgba(245, 158, 11, 0.2);
-    color: #fbbf24;
-    border: 1px solid #f59e0b;
-  }
+    .controls input[type="file"] {
+      padding: 4px;
+      background: #1f2937;
+      color: #f9fafb;
+      max-width: 190px;
+    }
 
-  .app-header p {
-    margin: 2px 0 0;
-    font-size: 10px;
-    color: #93c5fd;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+    .controls input[type="range"] {
+      width: 90px;
+      height: 20px;
+      accent-color: var(--gold);
+    }
 
-  /* Compact Tab Switcher */
-  .tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 4px;
-    background: rgba(15, 23, 42, 0.7);
-    padding: 3px;
-    border-radius: 8px;
-  }
+    button {
+      height: 36px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: "Noto Sans Myanmar", "Poppins", sans-serif;
+    }
 
-  .tab-btn {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    padding: 6px 3px;
-    border-radius: 6px;
-    font-size: 10.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+    .btn-gold { background: var(--gold); color: var(--navy-dark); }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-light { background: #f3f4f6; color: #111; }
 
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-  }
+    .status-bar {
+      max-width: 210mm;
+      margin: 10px auto 0;
+      padding: 8px 12px;
+      background: #fffbeb;
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #374151;
+    }
 
-  .container {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 14px;
-    padding-bottom: 40px;
-  }
+    /* Preview Viewport */
+    .preview-wrap {
+      padding: 14px 10px 40px;
+      overflow-x: auto;
+    }
 
-  .tab-content {
-    display: none;
-  }
+    .sheet {
+      width: var(--sheet-w);
+      height: var(--sheet-h);
+      margin: 0 auto 14px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      padding: 5.5mm 6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      page-break-after: always;
+      break-after: page;
+    }
 
-  .tab-content.active {
-    display: block;
-  }
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
 
-  .summary-badges {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 14px;
-  }
+    /* Ticket Layout */
+    .ticket {
+      width: 100%;
+      height: var(--ticket-h);
+      border: 2px solid var(--navy);
+      outline: 1.5px solid var(--gold);
+      outline-offset: -4px;
+      display: grid;
+      grid-template-columns: 31% 69%;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+    }
 
-  .badge-box {
-    background: #0f172a;
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    padding: 10px;
-    text-align: center;
-  }
+    .ticket.back-mode {
+      grid-template-columns: 69% 31%;
+    }
 
-  .badge-box .num {
-    font-size: 18px;
-    font-weight: 700;
-    color: #38bdf8;
-  }
+    .panel {
+      position: relative;
+      padding: 3.5mm 4.2mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
 
-  .badge-box .lbl {
-    font-size: 11px;
-    color: var(--muted);
-  }
+    .perf-divider {
+      border-right: 1.5px dashed #6b7280;
+    }
 
-  .card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 14px;
-  }
+    .back-mode .perf-divider {
+      border-right: none;
+      border-left: 1.5px dashed #6b7280;
+    }
 
-  .card-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #60a5fa;
-    margin: 0 0 12px 0;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--card-border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
+    /* Watermark */
+    .watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-  .form-group {
-    margin-bottom: 10px;
-  }
+    .watermark img {
+      width: var(--wm-size, 62%);
+      max-height: 86%;
+      object-fit: contain;
+      opacity: var(--wm-opacity, 0.12);
+    }
 
-  .form-group label {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
+    .panel > *:not(.watermark) {
+      position: relative;
+      z-index: 1;
+    }
 
-  input[type="text"], textarea {
-    width: 100%;
-    background: var(--input-bg);
-    border: 1px solid var(--card-border);
-    color: var(--text);
-    padding: 9px 10px;
-    border-radius: 8px;
-    font-size: 13px;
-  }
+    /* Front Header */
+    .school-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-  input:focus, textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-  }
+    .logo-mini {
+      width: 11mm;
+      height: 11mm;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
 
-  .key-output-box {
-    background: #0f172a;
-    border: 1px dashed #3b82f6;
-    border-radius: 10px;
-    padding: 12px;
-    margin-top: 10px;
-  }
+    .school-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
 
-  .key-code-display {
-    font-family: monospace;
-    font-size: 18px;
-    font-weight: 700;
-    color: #34d399;
-    letter-spacing: 1px;
-    word-break: break-all;
-    margin: 4px 0 8px;
-  }
+    .school-en {
+      font-size: 9.2px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+    }
 
-  .btn {
-    border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    color: #fff;
-    white-space: nowrap;
-  }
+    .stub .school-en {
+      font-size: 7.3px;
+    }
 
-  .btn-primary { background: var(--primary); }
-  .btn-success { background: var(--success); }
-  .btn-warning { background: #475569; }
-  .btn-amber { background: #d97706; }
-  .btn-danger { background: var(--danger); }
-  .btn-sm { padding: 5px 9px; font-size: 11px; }
+    .fund-mm {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #8a5a00;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
 
-  .btn-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
+    .stub .fund-mm {
+      font-size: 8.5px;
+    }
 
-  .log-item {
-    background: #0f172a;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
+    .no-ribbon {
+      margin: 2.2mm auto 1.8mm;
+      background: linear-gradient(90deg, #b8861b, var(--gold-light), #b8861b);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 1.5px 12px;
+      border-radius: 3px;
+      border: 1px solid #8a5a00;
+      text-align: center;
+      width: fit-content;
+    }
 
-  .log-name {
-    font-size: 13px;
-    font-weight: 700;
-    color: #f8fafc;
-  }
+    .stub .no-ribbon {
+      font-size: 10px;
+      padding: 1px 8px;
+    }
 
-  .log-key {
-    font-family: monospace;
-    font-size: 12px;
-    color: #34d399;
-  }
+    /* Form Fields */
+    .fields {
+      display: flex;
+      flex-direction: column;
+      gap: 2.3mm;
+      font-size: 9.6px;
+      line-height: 1.25;
+    }
 
-  .log-meta {
-    font-size: 10.5px;
-    color: var(--muted);
-  }
+    .stub .fields {
+      gap: 1.8mm;
+      font-size: 8.6px;
+    }
 
-  .toast-msg {
-    font-size: 11.5px;
-    color: #34d399;
-    min-height: 18px;
-    margin-top: 6px;
-  }
-</style>
+    .field-line {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .field-dots {
+      flex: 1;
+      border-bottom: 1.1px dotted #4b5563;
+      height: 11px;
+    }
+
+    .seller-box {
+      margin-top: auto;
+      padding-top: 1.6mm;
+      border-top: 1px solid #d1d5db;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 8.8px;
+    }
+
+    .buyer-footer {
+      text-align: center;
+      font-size: 8.3px;
+      color: var(--navy);
+      line-height: 1.3;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 1.2mm;
+    }
+
+    .buyer-footer strong {
+      display: block;
+      font-size: 9px;
+    }
+
+    /* Back Side */
+    .back-header {
+      text-align: center;
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 1.5mm;
+      margin-bottom: 2mm;
+    }
+
+    .back-header .school-en {
+      font-size: 10.5px;
+    }
+
+    .back-header .fund-mm {
+      font-size: 9.5px;
+      color: var(--navy);
+    }
+
+    .prize-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+      line-height: 1.35;
+    }
+
+    .prize-table th {
+      background: var(--navy);
+      color: var(--gold-light);
+      padding: 2px 6px;
+      text-align: left;
+      font-size: 9px;
+    }
+
+    .prize-table td {
+      padding: 1.6px 6px;
+      border-bottom: 1px dashed #d1d5db;
+    }
+
+    .back-draw {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--navy);
+      border-top: 1px solid #cbd5e1;
+      padding-top: 1.5mm;
+    }
+
+    .back-stub-note {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      color: var(--navy);
+    }
+
+    .back-stub-note .big-no {
+      font-size: 15px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+    }
+
+    .back-stub-note small {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        background: #fff;
+      }
+      .controls,
+      .status-bar {
+        display: none !important;
+      }
+      .preview-wrap {
+        padding: 0;
+        overflow: visible;
+      }
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<div class="app-header">
-  <div class="header-top">
-    <div>
-      <h1>
-        MRP
-        <span class="license-pill">ADMIN</span>
-      </h1>
-      <p>Monthly Report Pro လိုင်စင်ကုဒ် ထုတ်ပေးသည့်စနစ်</p>
+  <div class="controls">
+    <div class="controls-group">
+      <label>
+        အုပ်စု (Group)
+        <select id="groupSelect">
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+        </select>
+      </label>
+      <label>
+        စတင်နံပါတ်
+        <input type="number" id="startNum" min="0" max="499" value="0" style="width:74px" />
+      </label>
+      <label>
+        အဆုံးနံပါတ်
+        <input type="number" id="endNum" min="0" max="499" value="14" style="width:74px" />
+      </label>
+      <label>
+        အလှူငွေ
+        <input type="text" id="amountText" value="၃,၀၀၀ ကျပ်" style="width:96px" />
+      </label>
+      <label>
+        ကျောင်း Logo
+        <input type="file" id="logoInput" accept="image/*" />
+      </label>
+      <label>
+        Watermark မှိန်မှု
+        <input type="range" id="wmOpacity" min="0.04" max="0.35" step="0.01" value="0.12" />
+      </label>
+      <label>
+        Watermark အရွယ်
+        <input type="range" id="wmSize" min="35" max="90" step="1" value="62" />
+      </label>
     </div>
-    <button class="btn btn-warning btn-sm" id="topActionBtn" onclick="clearGenerator()">ရှင်းမည်</button>
+
+    <div class="controls-group">
+      <button class="btn-light" id="renderBtn">ပြန်စီမည်</button>
+      <button class="btn-blue" id="printBtn">Print / Save PDF</button>
+      <button class="btn-green" id="pdfBtn">Direct PDF ဒေါင်းလုဒ်</button>
+    </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" id="btn-tab-gen" onclick="switchTab('gen')">🔑 Key ထုတ်ရန်</button>
-    <button class="tab-btn" id="btn-tab-history" onclick="switchTab('history')">📋 မှတ်တမ်း</button>
-    <button class="tab-btn" id="btn-tab-backup" onclick="switchTab('backup')">💾 Backup</button>
-  </div>
-</div>
-
-<div class="container">
-  <div class="summary-badges">
-    <div class="badge-box">
-      <div class="num" id="stat-total-keys">0</div>
-      <div class="lbl">ထုတ်ပေးပြီး Key</div>
-    </div>
-    <div class="badge-box">
-      <div class="num" id="stat-today-keys">0</div>
-      <div class="lbl">ယနေ့ ထုတ်ပြီး</div>
-    </div>
-    <div class="badge-box">
-      <div class="num" id="stat-status">READY</div>
-      <div class="lbl">စနစ်အခြေအနေ</div>
-    </div>
+  <div class="status-bar" id="statusBar">
+    အဆင်သင့်ဖြစ်ပါပြီ — A4 တစ်ရွက်လျှင် ၃ စောင်၊ ကျောကပ်ဘယ်ညာမှန် (Long-edge Duplex) စနစ်ဖြင့် ထုတ်ပေးထားပါသည်။
   </div>
 
-  <!-- TAB 1: KEY GENERATOR -->
-  <div id="tab-gen" class="tab-content active">
-    <div class="card">
-      <div class="card-title">၁။ ဝယ်ယူသူ အချက်အလက်ဖြင့် Key ထုတ်ခြင်း</div>
-      <div class="form-group">
-        <label>ဝယ်ယူသူ အမည် / ကျောင်းအမည် (Registered Name)</label>
-        <input type="text" id="adminGenName" placeholder="Customer App ထဲတွင် ထည့်မည့် အမည်အတိုင်း ရိုက်ပါ" oninput="updateLiveKey()">
-      </div>
-      <div class="form-group">
-        <label>မှတ်ချက် / ဖုန်းနံပါတ် / မြို့နယ် (Optional)</label>
-        <input type="text" id="adminGenNote" placeholder="ဥပမာ - ဘုတလင် / 09xxxxxxxxx">
-      </div>
+  <div class="preview-wrap" id="previewWrap"></div>
 
-      <div class="key-output-box">
-        <div style="font-size:11.5px; color:#94a3b8;">ထွက်လာသော License Key (MRP-XXXX-XXXX)</div>
-        <div class="key-code-display" id="adminGenKeyDisplay">MRP-0000-0000</div>
-        <div class="btn-row">
-          <button class="btn btn-success btn-sm" onclick="copyCurrentKey()">📋 Key ကူးမည်</button>
-          <button class="btn btn-primary btn-sm" onclick="saveKeyToHistory()">💾 မှတ်တမ်းသိမ်းမည်</button>
-          <button class="btn btn-amber btn-sm" onclick="copyCustomerMessage()">✉️ ဝယ်ယူသူထံ ပို့ရန်စာ ကူးမည်</button>
+  <script>
+    const previewWrap = document.getElementById("previewWrap");
+    const statusBar = document.getElementById("statusBar");
+    let logoDataUrl = "";
+
+    const DEFAULT_LOGO_SVG =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="#f8fafc" stroke="#0f294a" stroke-width="6"/>
+          <circle cx="60" cy="60" r="44" fill="none" stroke="#d4a63a" stroke-width="3"/>
+          <text x="60" y="54" text-anchor="middle" font-size="18" font-weight="800" fill="#0f294a" font-family="sans-serif">CFBS</text>
+          <text x="60" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="sans-serif">BUDALIN</text>
+        </svg>`
+      );
+
+    function pad3(n) {
+      return String(n).padStart(3, "0");
+    }
+
+    function createFrontTicket(code, amount) {
+      const logo = logoDataUrl || DEFAULT_LOGO_SVG;
+      const el = document.createElement("div");
+      el.className = "ticket";
+      el.innerHTML = `
+        <div class="panel stub perf-divider">
+          <div class="watermark"><img src="${logo}" alt="Watermark" /></div>
+          <div>
+            <div class="school-row">
+              <img class="logo-mini" src="${logo}" alt="Logo" />
+              <div class="school-title-wrap">
+                <div class="school-en">CHINDWIN FUTURE BRIGHT SCHOOL</div>
+                <div class="fund-mm">ကျောင်းရံပုံငွေ ထီ</div>
+              </div>
+            </div>
+            <div class="no-ribbon">No. ${code}</div>
+            <div class="fields">
+              <div class="field-line"><span class="field-label">အမည်</span><span class="field-dots"></span></div>
+              <div class="field-line"><span class="field-label">အလှူငွေ : ${amount}</span></div>
+              <div class="field-line"><span class="field-label">နေရပ်</span><span class="field-dots"></span></div>
+              <div class="field-line"><span class="field-label">ဖုန်း</span><span class="field-dots"></span></div>
+            </div>
+          </div>
+          <div class="seller-box">
+            <span class="field-label">ရောင်းချသူ</span>
+            <span class="field-dots"></span>
+          </div>
         </div>
-        <div class="toast-msg" id="genToast"></div>
-      </div>
-    </div>
 
-    <div class="card">
-      <div class="card-title">၂။ ဝယ်ယူသူထံ ပို့ပေးရမည့် အချက်အလက် Preview</div>
-      <textarea id="customerSharePreview" rows="6" readonly></textarea>
-    </div>
-  </div>
-
-  <!-- TAB 2: HISTORY LOG -->
-  <div id="tab-history" class="tab-content">
-    <div class="card">
-      <div class="card-title">
-        <span>ထုတ်ပေးထားသော License မှတ်တမ်းများ</span>
-        <button class="btn btn-danger btn-sm" onclick="clearHistory()">အားလုံး ဖျက်မည်</button>
-      </div>
-      <div class="form-group">
-        <input type="text" id="historySearch" placeholder="အမည် သို့မဟုတ် Key ဖြင့် ရှာဖွေရန်..." oninput="renderHistory()">
-      </div>
-      <div id="historyList"></div>
-    </div>
-  </div>
-
-  <!-- TAB 3: BACKUP & RESTORE -->
-  <div id="tab-backup" class="tab-content">
-    <div class="card">
-      <div class="card-title">Admin License မှတ်တမ်း Backup / Restore</div>
-      <p style="font-size:12px; color:#94a3b8; margin-top:0;">
-        ထုတ်ပေးထားသော ဝယ်ယူသူစာရင်းများ မပျောက်ပျက်စေရန် JSON ဖိုင်ဖြင့် သိမ်းဆည်းထားနိုင်ပါသည်။
-      </p>
-      <div class="btn-row">
-        <button class="btn btn-warning" onclick="exportAdminHistory()">📤 JSON Backup ထုတ်မည်</button>
-        <label class="btn btn-primary" style="cursor:pointer;">
-          📥 JSON Backup ပြန်သွင်းမည်
-          <input type="file" accept=".json" style="display:none;" onchange="importAdminHistory(event)">
-        </label>
-      </div>
-      <div class="toast-msg" id="backupToast"></div>
-    </div>
-  </div>
-</div>
-
-<script>
-  const STORAGE_KEY = "MRP_ADMIN_KEY_HISTORY_V1";
-  let currentTab = "gen";
-
-  function computeLicenseKey(name) {
-    const clean = (name || "").trim().toLowerCase();
-    if (!clean) return "MRP-0000-0000";
-    let h1 = 0x811c9dc5;
-    let h2 = 0x1b873593;
-    for (let i = 0; i < clean.length; i++) {
-      const c = clean.charCodeAt(i);
-      h1 ^= c;
-      h1 = Math.imul(h1, 0x01000193);
-      h2 ^= (c * 31);
-      h2 = Math.imul(h2, 0x85ebca6b);
-    }
-    const p1 = (h1 >>> 0).toString(16).toUpperCase().padStart(8, '0').slice(0, 4);
-    const p2 = (h2 >>> 0).toString(16).toUpperCase().padStart(8, '0').slice(0, 4);
-    return `MRP-${p1}-${p2}`;
-  }
-
-  function switchTab(tab) {
-    currentTab = tab;
-    ["gen", "history", "backup"].forEach(t => {
-      document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
-      document.getElementById(`btn-tab-${t}`).classList.toggle("active", t === tab);
-    });
-    const topBtn = document.getElementById("topActionBtn");
-    topBtn.style.display = (tab === "gen") ? "inline-flex" : "none";
-    if (tab === "history") renderHistory();
-  }
-
-  function updateLiveKey() {
-    const name = document.getElementById("adminGenName").value;
-    const note = document.getElementById("adminGenNote").value.trim();
-    const key = computeLicenseKey(name);
-    document.getElementById("adminGenKeyDisplay").innerText = key;
-
-    const cleanName = name.trim() || "(ဝယ်ယူသူအမည် ထည့်ပါ)";
-    const preview =
-`Monthly Report Pro (Full License)
---------------------------
-Registered Name : ${cleanName}
-License Key     : ${key}${note ? `\nNote            : ${note}` : ""}
-
-App ထဲရှိ ဆက်တင် (Settings) > လိုင်စင် အတည်ပြုခြင်း တွင် အထက်ပါ အမည်နှင့် Key ကို ရိုက်ထည့်၍ အတည်ပြုနိုင်ပါသည်။`;
-    document.getElementById("customerSharePreview").value = preview;
-  }
-
-  function clearGenerator() {
-    document.getElementById("adminGenName").value = "";
-    document.getElementById("adminGenNote").value = "";
-    document.getElementById("genToast").innerText = "";
-    updateLiveKey();
-  }
-
-  function copyTextToClipboard(text, toastId, msg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        document.getElementById(toastId).innerText = msg;
-      }).catch(() => {
-        fallbackCopy(text, toastId, msg);
-      });
-    } else {
-      fallbackCopy(text, toastId, msg);
-    }
-  }
-
-  function fallbackCopy(text, toastId, msg) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-    document.getElementById(toastId).innerText = msg;
-  }
-
-  function copyCurrentKey() {
-    const name = document.getElementById("adminGenName").value.trim();
-    if (!name) {
-      document.getElementById("genToast").innerText = "⚠️ အမည်အရင် ထည့်သွင်းပါ။";
-      return;
-    }
-    const key = computeLicenseKey(name);
-    copyTextToClipboard(key, "genToast", `✅ Key (${key}) ကို ကူးယူပြီးပါပြီ။`);
-  }
-
-  function copyCustomerMessage() {
-    const name = document.getElementById("adminGenName").value.trim();
-    if (!name) {
-      document.getElementById("genToast").innerText = "⚠️ အမည်အရင် ထည့်သွင်းပါ။";
-      return;
-    }
-    const msg = document.getElementById("customerSharePreview").value;
-    copyTextToClipboard(msg, "genToast", "✅ ဝယ်ယူသူထံ ပို့ရန် စာသားကို ကူးယူပြီးပါပြီ။");
-  }
-
-  function getHistory() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveHistory(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    updateStats();
-  }
-
-  function saveKeyToHistory() {
-    const name = document.getElementById("adminGenName").value.trim();
-    const note = document.getElementById("adminGenNote").value.trim();
-    if (!name) {
-      document.getElementById("genToast").innerText = "⚠️ မှတ်တမ်းသိမ်းရန် ဝယ်ယူသူ အမည်ထည့်ပါ။";
-      return;
-    }
-    const key = computeLicenseKey(name);
-    const now = new Date();
-    const isoDate = now.toISOString().slice(0, 10);
-    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-    const list = getHistory();
-    list.unshift({
-      id: Date.now(),
-      name,
-      key,
-      note,
-      date: isoDate,
-      time: timeStr
-    });
-    saveHistory(list);
-    document.getElementById("genToast").innerText = `💾 ${name} (${key}) ကို မှတ်တမ်းထဲ သိမ်းဆည်းပြီးပါပြီ။`;
-  }
-
-  function deleteHistoryItem(id) {
-    if (!confirm("ဤမှတ်တမ်းကို ဖျက်မည်လား?")) return;
-    const list = getHistory().filter(item => item.id !== id);
-    saveHistory(list);
-    renderHistory();
-  }
-
-  function clearHistory() {
-    if (!confirm("ထုတ်ပေးထားသော License မှတ်တမ်းအားလုံးကို ဖျက်မည်လား?")) return;
-    saveHistory([]);
-    renderHistory();
-  }
-
-  function renderHistory() {
-    const q = (document.getElementById("historySearch").value || "").trim().toLowerCase();
-    const list = getHistory().filter(item =>
-      item.name.toLowerCase().includes(q) ||
-      item.key.toLowerCase().includes(q) ||
-      (item.note || "").toLowerCase().includes(q)
-    );
-
-    const container = document.getElementById("historyList");
-    if (list.length === 0) {
-      container.innerHTML = `<div style="font-size:12px; color:#94a3b8; text-align:center; padding:16px;">မှတ်တမ်း မရှိသေးပါ။</div>`;
-      return;
-    }
-
-    container.innerHTML = list.map(item => `
-      <div class="log-item">
-        <div style="min-width:0; flex:1;">
-          <div class="log-name">${escapeHtml(item.name)}</div>
-          <div class="log-key">${escapeHtml(item.key)}</div>
-          <div class="log-meta">${escapeHtml(item.date)} ${escapeHtml(item.time || "")}${item.note ? " • " + escapeHtml(item.note) : ""}</div>
+        <div class="panel buyer">
+          <div class="watermark"><img src="${logo}" alt="Watermark" /></div>
+          <div>
+            <div class="school-row">
+              <img class="logo-mini" src="${logo}" alt="Logo" />
+              <div class="school-title-wrap">
+                <div class="school-en">CHINDWIN FUTURE BRIGHT SCHOOL</div>
+                <div class="fund-mm">ကျောင်းရံပုံငွေ ထီ — ဝယ်သူသိမ်းပိုင်း</div>
+              </div>
+            </div>
+            <div class="no-ribbon">No. ${code}</div>
+            <div class="fields">
+              <div class="field-line"><span class="field-label">အမည်</span><span class="field-dots"></span></div>
+              <div class="field-line"><span class="field-label">အလှူငွေ</span><span class="field-dots"></span></div>
+              <div class="field-line"><span class="field-label">နေရပ်လိပ်စာ</span><span class="field-dots"></span></div>
+              <div class="field-line"><span class="field-label">ဖုန်းနံပါတ်</span><span class="field-dots"></span></div>
+            </div>
+          </div>
+          <div class="buyer-footer">
+            <strong>အားပေးမှုကို အထူးကျေးဇူးတင်ပါသည်။</strong>
+            <span>ဆုမဲစာရင်းနှင့် ထီဖွင့်ရက်ကို နောက်ကျောတွင် ကြည့်ရှုရန်</span>
+          </div>
         </div>
-        <div style="display:flex; gap:6px; flex-shrink:0;">
-          <button class="btn btn-success btn-sm" onclick="quickReuse('${escapeAttr(item.name)}', '${escapeAttr(item.note || "")}')">သုံးမည်</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteHistoryItem(${item.id})">ဖျက်</button>
+      `;
+      return el;
+    }
+
+    function createBackTicket(code) {
+      const logo = logoDataUrl || DEFAULT_LOGO_SVG;
+      const el = document.createElement("div");
+      el.className = "ticket back-mode";
+      el.innerHTML = `
+        <div class="panel perf-divider">
+          <div class="watermark"><img src="${logo}" alt="Watermark" /></div>
+          <div class="back-header">
+            <div class="school-en">CHINDWIN FUTURE BRIGHT SCHOOL</div>
+            <div class="fund-mm">ကျောင်းရံပုံငွေ ထီ — ဆုမဲစာရင်းနှင့် ထီဖွင့်ရက်</div>
+          </div>
+          <table class="prize-table">
+            <thead>
+              <tr><th>ဆုအမျိုးအစား</th><th>ဆုကြေး / အရေအတွက်</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ပထမဆု</td><td>၁၀ သိန်း ကျပ် (၁ ဆု)</td></tr>
+              <tr><td>ဒုတိယဆု</td><td>၅ သိန်း ကျပ် (၁ ဆု)</td></tr>
+              <tr><td>တတိယဆု</td><td>၃ သိန်း ကျပ် (၁ ဆု)</td></tr>
+              <tr><td>နှစ်သိမ့်ဆု (က)</td><td>၁ သိန်း ကျပ် (၂ ဆု)</td></tr>
+              <tr><td>နှစ်သိမ့်ဆု (ခ)</td><td>၅ သောင်း ကျပ် (၂ ဆု)</td></tr>
+            </tbody>
+          </table>
+          <div class="back-draw">
+            <span>ထီဖွင့်မည့်ရက် : ......................</span>
+            <span>အချိန် : ..............</span>
+          </div>
         </div>
-      </div>
-    `).join("");
-  }
 
-  function quickReuse(name, note) {
-    document.getElementById("adminGenName").value = name;
-    document.getElementById("adminGenNote").value = note;
-    updateLiveKey();
-    switchTab("gen");
-  }
+        <div class="panel">
+          <div class="watermark"><img src="${logo}" alt="Watermark" /></div>
+          <div class="back-stub-note">
+            <div class="big-no">No. ${code}</div>
+            <small>ရုံးသိမ်းဖြတ်ပိုင်း ကျောဘက်</small>
+            <small>ကျောကပ်စစ်ဆေးရန်</small>
+          </div>
+        </div>
+      `;
+      return el;
+    }
 
-  function updateStats() {
-    const list = getHistory();
-    const today = new Date().toISOString().slice(0, 10);
-    const todayCount = list.filter(x => x.date === today).length;
-    document.getElementById("stat-total-keys").innerText = list.length;
-    document.getElementById("stat-today-keys").innerText = todayCount;
-  }
+    function applyWatermarkStyles() {
+      const op = document.getElementById("wmOpacity").value;
+      const sz = document.getElementById("wmSize").value;
+      document.documentElement.style.setProperty("--wm-opacity", op);
+      document.documentElement.style.setProperty("--wm-size", sz + "%");
+    }
 
-  function exportAdminHistory() {
-    const raw = JSON.stringify(getHistory(), null, 2);
-    const blob = new Blob([raw], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `MRP_Admin_Keys_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    document.getElementById("backupToast").innerText = "✅ Backup JSON ဖိုင် ထုတ်ပြီးပါပြီ။";
-  }
+    function renderSheets() {
+      applyWatermarkStyles();
+      const group = document.getElementById("groupSelect").value;
+      let start = parseInt(document.getElementById("startNum").value, 10);
+      let end = parseInt(document.getElementById("endNum").value, 10);
+      const amount = document.getElementById("amountText").value.trim() || "၃,၀၀၀ ကျပ်";
 
-  function importAdminHistory(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      try {
-        const parsed = JSON.parse(e.target.result);
-        if (!Array.isArray(parsed)) throw new Error("Invalid");
-        saveHistory(parsed);
-        renderHistory();
-        document.getElementById("backupToast").innerText = "✅ Backup မှတ်တမ်း ပြန်သွင်းပြီးပါပြီ။";
-      } catch (err) {
-        document.getElementById("backupToast").innerText = "⚠️ ဖိုင်ပုံစံ မှားယွင်းနေပါသည်။";
+      if (isNaN(start) || start < 0) start = 0;
+      if (isNaN(end) || end > 499) end = 499;
+      if (end < start) end = start;
+
+      const codes = [];
+      for (let i = start; i <= end; i++) {
+        codes.push(`${group}-${pad3(i)}`);
       }
-    };
-    reader.readAsText(file);
-  }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+      previewWrap.innerHTML = "";
+      let sheetCount = 0;
 
-  function escapeAttr(str) {
-    return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
-  }
+      for (let i = 0; i < codes.length; i += 3) {
+        const chunk = codes.slice(i, i + 3);
 
-  window.onload = () => {
-    updateLiveKey();
-    updateStats();
-    renderHistory();
-  };
-</script>
+        const frontSheet = document.createElement("div");
+        frontSheet.className = "sheet";
+        chunk.forEach((code) => frontSheet.appendChild(createFrontTicket(code, amount)));
+        previewWrap.appendChild(frontSheet);
+        sheetCount++;
+
+        const backSheet = document.createElement("div");
+        backSheet.className = "sheet";
+        chunk.forEach((code) => backSheet.appendChild(createBackTicket(code)));
+        previewWrap.appendChild(backSheet);
+        sheetCount++;
+      }
+
+      statusBar.textContent = `ထုတ်ပြီးပါပြီ — ${codes.length} စောင် (${codes[0]} မှ ${codes[codes.length - 1]}), စုစုပေါင်း A4 ${sheetCount} ရွက် (ရှေ့/နောက် ကျောကပ်)။`;
+    }
+
+    // Minimal valid PDF builder embedding JPEG/PNG-free canvas snapshot pages (zero external CDN dependency)
+    async function downloadSimplePdf() {
+      const sheets = Array.from(document.querySelectorAll(".sheet"));
+      if (!sheets.length) return;
+      if (sheets.length > 20) {
+        statusBar.textContent = "Direct PDF အတွက် တစ်ကြိမ်လျှင် ၂၀ ရွက်အောက်သာ ထုတ်ပါ (သို့မဟုတ် Print / Save PDF ကို သုံးပါ)။";
+        return;
+      }
+
+      statusBar.textContent = "PDF တည်ဆောက်နေပါသည်... ခဏစောင့်ပါ။";
+      const pageImages = [];
+
+      // Render each sheet via SVG foreignObject -> Canvas -> JPEG
+      const wPx = 794;  // ~210mm at 96dpi
+      const hPx = 1123; // ~297mm at 96dpi
+
+      for (const sheet of sheets) {
+        const clone = sheet.cloneNode(true);
+        clone.style.margin = "0";
+        clone.style.boxShadow = "none";
+        const xhtml = new XMLSerializer().serializeToString(clone);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}">
+          <foreignObject width="100%" height="100%">${xhtml}</foreignObject>
+        </svg>`;
+        const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const img = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = url;
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = wPx;
+        canvas.height = hPx;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, wPx, hPx);
+        ctx.drawImage(img, 0, 0, wPx, hPx);
+        URL.revokeObjectURL(url);
+
+        const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.9);
+        const base64 = jpegDataUrl.split(",")[1];
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        pageImages.push(bytes);
+      }
+
+      // Assemble PDF 1.4
+      const parts = [];
+      const offsets = [0];
+      let lengthSoFar = 0;
+
+      const pushStr = (s) => {
+        const enc = new TextEncoder().encode(s);
+        parts.push(enc);
+        lengthSoFar += enc.length;
+      };
+      const pushBytes = (b) => {
+        parts.push(b);
+        lengthSoFar += b.length;
+      };
+
+      pushStr("%PDF-1.4\n");
+
+      const pageCount = pageImages.length;
+      const catalogObj = 1;
+      const pagesObj = 2;
+      let nextObj = 3;
+      const pageObjs = [];
+
+      for (let i = 0; i < pageCount; i++) {
+        const imgObj = nextObj++;
+        const contentObj = nextObj++;
+        const pageObj = nextObj++;
+        pageObjs.push({ imgObj, contentObj, pageObj, bytes: pageImages[i] });
+      }
+
+      // 1: Catalog
+      offsets.push(lengthSoFar);
+      pushStr(`${catalogObj} 0 obj\n<< /Type /Catalog /Pages ${pagesObj} 0 R >>\nendobj\n`);
+
+      // 2: Pages
+      offsets.push(lengthSoFar);
+      const kids = pageObjs.map((p) => `${p.pageObj} 0 R`).join(" ");
+      pushStr(`${pagesObj} 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${pageCount} >>\nendobj\n`);
+
+      // A4 in points: 595.28 x 841.89
+      for (const p of pageObjs) {
+        offsets.push(lengthSoFar);
+        pushStr(
+          `${p.imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${wPx} /Height ${hPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`
+        );
+        pushBytes(p.bytes);
+        pushStr(`\nendstream\nendobj\n`);
+
+        const streamCmd = `q 595.28 0 0 841.89 0 0 cm /Im0 Do Q\n`;
+        offsets.push(lengthSoFar);
+        pushStr(
+          `${p.contentObj} 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}endstream\nendobj\n`
+        );
+
+        offsets.push(lengthSoFar);
+        pushStr(
+          `${p.pageObj} 0 obj\n<< /Type /Page /Parent ${pagesObj} 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${p.imgObj} 0 R >> >> /Contents ${p.contentObj} 0 R >>\nendobj\n`
+        );
+      }
+
+      const xrefStart = lengthSoFar;
+      const totalObjs = nextObj - 1;
+      pushStr(`xref\n0 ${totalObjs + 1}\n0000000000 65535 f \n`);
+      for (let i = 1; i <= totalObjs; i++) {
+        pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+      }
+      pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root ${catalogObj} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      const pdfBlob = new Blob(parts, { type: "application/pdf" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(pdfBlob);
+      a.download = "CFBS_Raffle_Tickets.pdf";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      statusBar.textContent = "CFBS_Raffle_Tickets.pdf ဒေါင်းလုဒ်ပြီးပါပြီ။ (Browser Security ကြောင့် Blank ထွက်ပါက Print / Save PDF ကို သုံးပါ။)";
+    }
+
+    document.getElementById("logoInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        logoDataUrl = reader.result;
+        renderSheets();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("wmOpacity").addEventListener("input", applyWatermarkStyles);
+    document.getElementById("wmSize").addEventListener("input", applyWatermarkStyles);
+    document.getElementById("renderBtn").addEventListener("click", renderSheets);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("pdfBtn").addEventListener("click", () => {
+      downloadSimplePdf().catch(() => {
+        statusBar.textContent = "Direct PDF ကို ဖုန်း Browser က ပိတ်ထားပါတယ် — Print / Save PDF ခလုတ်ကို နှိပ်ပြီး Save as PDF ရွေးပါ။";
+      });
+    });
+
+    renderSheets();
+  </script>
 </body>
 </html>
